@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111a24">
+    <meta name="description" content="Ride through Kanpur in a free browser bike game by Kushagra. Pick a bike, choose a route and hit the road.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>Kanpur Rider — Kushagra's City Ride</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Kanpur Rider home">
+        <span class="brand-mark" aria-hidden="true">KR</span>
+        <span>KANPUR<span class="brand-light">RIDER</span></span>
+      </a>
+      <span class="made-in">A CITY RIDE BY KUSHAGRA <span aria-hidden="true">✦</span></span>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <p class="eyebrow"><span class="live-dot"></span> YOUR CITY. YOUR RIDE.</p>
+          <h1 id="page-title">Kanpur, <span>full throttle.</span></h1>
+          <p class="intro-text">Pick your machine, cruise familiar streets and see how far you can ride. No downloads. Just you and the road.</p>
+        </div>
+        <div class="city-stamp" aria-label="Kanpur, Uttar Pradesh">
+          <span>26.4499° N</span>
+          <strong>KNP</strong>
+          <span>80.3319° E</span>
+        </div>
+      </section>
+
+      <section class="game-shell" aria-label="Kanpur Rider game">
+        <div class="game-toolbar">
+          <div class="route-display">
+            <span class="toolbar-label">YOUR ROUTE</span>
+            <strong id="route-label">Kanpur Central <span aria-hidden="true">→</span> Ghantaghar</strong>
+          </div>
+          <div class="stats" aria-live="polite">
+            <div><span class="toolbar-label">SPEED</span><strong><span id="speed">0</span><small> km/h</small></strong></div>
+            <div><span class="toolbar-label">DISTANCE</span><strong><span id="distance">0</span><small> m</small></strong></div>
+            <div><span class="toolbar-label">BEST</span><strong><span id="best">0</span><small> m</small></strong></div>
+          </div>
+        </div>
+
+        <div class="scene-wrap">
+          <canvas id="game" aria-label="Road game. Use arrow keys or the on-screen controls to steer."></canvas>
+          <div id="overlay" class="overlay">
+            <div class="start-card">
+              <span class="card-kicker">READY TO RIDE?</span>
+              <h2>Take the long way home.</h2>
+              <p>Weave through traffic, dodge the road cones and explore Kanpur.</p>
+              <div class="selectors">
+                <label for="bike-select">YOUR BIKE
+                  <select id="bike-select">
+                    <option value="ns400z">Pulsar NS400Z</option>
+                    <option value="bullet350">Royal Enfield Bullet 350</option>
+                    <option value="ns250">Pulsar NS250</option>
+                    <option value="gt650">Royal Enfield Continental GT 650</option>
+                    <option value="zx10r">Kawasaki Ninja ZX-10R</option>
+                  </select>
+                </label>
+                <label for="route-select">PICK A ROUTE
+                  <select id="route-select">
+                    <option value="central">Kanpur Central → Ghantaghar</option>
+                    <option value="barra">Barra → Govind Nagar</option>
+                    <option value="kidwai">Kidwai Nagar → Barra</option>
+                    <option value="kalyanpur">Kalyanpur → Kanpur Central</option>
+                  </select>
+                </label>
+              </div>
+              <button id="start-button" class="start-button">START YOUR RIDE <span aria-hidden="true">↗</span></button>
+              <span class="keyboard-hint">ARROWS / WASD TO STEER <span aria-hidden="true">·</span> ↑ OR W TO ACCELERATE</span>
+            </div>
+          </div>
+          <div id="landmark" class="landmark" aria-live="polite">KANPUR CENTRAL</div>
+          <div id="toast" class="toast" role="status"></div>
+        </div>
+
+        <div class="game-controls">
+          <div class="controls-hint"><span class="keycap">←</span><span class="keycap">→</span> STEER <span class="keycap">↑</span> ACCELERATE <span class="keycap">SPACE</span> BRAKE</div>
+          <button id="pause-button" class="pause-button" type="button" aria-label="Pause game" disabled>Ⅱ <span>PAUSE</span></button>
+        </div>
+        <div class="touch-controls" aria-label="Touch controls">
+          <button type="button" data-control="left" aria-label="Steer left">←</button>
+          <button type="button" data-control="brake" aria-label="Brake">BRAKE</button>
+          <button type="button" data-control="accelerate" aria-label="Accelerate">GO</button>
+          <button type="button" data-control="right" aria-label="Steer right">→</button>
+        </div>
+      </section>
+
+      <section class="route-strip" aria-label="Featured Kanpur places">
+        <span class="route-strip-title">THE STREETS WE CALL HOME</span>
+        <div class="place-list">
+          <span>Kanpur Central</span><i></i><span>Ghantaghar</span><i></i><span>Barra</span><i></i><span>Govind Nagar</span><i></i><span>Kidwai Nagar</span><i></i><span>Kalyanpur</span>
+        </div>
+      </section>
+    </main>
+
+    <footer><span>MADE WITH <span class="heart">♥</span> IN KANPUR</span><span>© <span id="year"></span> KUSHAGRA RIDER</span></footer>
+  </body>
+</html>
